@@ -1,7 +1,7 @@
 const CACHE = '365px-paper-v1';
 const ASSETS = [
   './', './index.html', './manifest.webmanifest',
-  './aime-300.woff2', './mg-350.woff2', './mg-600.woff2',
+  './aime-serif.woff2', './mg-350.woff2', './mg-600.woff2',
   './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon.png'
 ];
 self.addEventListener('install', (e) => {
