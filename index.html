@@ -486,28 +486,32 @@ h1{
     noise(x, W, H);
 
     const pad = 74, colGap = 30, blockGapY = 26;
-    const blockW = (W - pad * 2 - colGap * 2) / 3;
     const cellGap = 4;
-    const cw = Math.floor((blockW - cellGap * 6) / 7);
-    const chh = Math.round(cw * 1.3);
+    const gridTop = 262;
+    const availH = H - gridTop - 96;
+    // size the page to the card, the same way the app sizes it to the screen
+    let chh = Math.floor((availH - 3 * blockGapY - 4 * 26 - 4 * 6 * cellGap) / 24);
+    chh = Math.min(chh, 58);
+    let cw = Math.round(chh / 1.3);
+    const blockW = cw * 7 + cellGap * 6;
     const blockH = 26 + 6 * (chh + cellGap);
-    const gridTop = 236;
+    const gridX = (W - (blockW * 3 + colGap * 2)) / 2;
     const y0 = state.year, d0 = yearData(y0);
     const ink = INKS[state.color >= 0 ? state.color : 0];
 
     x.textBaseline = 'alphabetic';
     x.fillStyle = '#24262a';
     x.font = '300 92px Aime, Georgia, serif';
-    x.textAlign = 'left';
-    x.fillText(String(y0), pad, 132);
+    x.textAlign = 'center';
+    x.fillText(String(y0), W / 2, 138);
 
     x.fillStyle = '#6d665b';
-    x.font = '350 22px Melange, sans-serif';
-    const label = 'a  y e a r  i n  p i x e l s';
-    x.fillText(label, pad + 4, 176);
+    x.font = '350 21px Melange, sans-serif';
+    x.fillText('a  y e a r  i n  p i x e l s', W / 2, 184);
 
-    x.textAlign = 'right';
-    x.fillText(filledCount() + ' / 365', W - pad, 132);
+    x.fillStyle = '#a2988a';
+    x.font = '350 17px Melange, sans-serif';
+    x.fillText(filledCount() + ' of 365', W / 2, 214);
     x.textAlign = 'left';
 
     x.strokeStyle = '#d5c9b6'; x.lineWidth = 2;
@@ -515,7 +519,7 @@ h1{
 
     for (let m = 0; m < MONTHS; m++) {
       const col = m % 3, row = Math.floor(m / 3);
-      const bx = pad + col * (blockW + colGap);
+      const bx = gridX + col * (blockW + colGap);
       const by = gridTop + row * (blockH + blockGapY);
       x.fillStyle = '#a2988a';
       x.font = '350 15px Melange, sans-serif';
